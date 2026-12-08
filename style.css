@@ -1,0 +1,402 @@
+/* ---------- Variables (thème clair par défaut) ---------- */
+:root {
+    --fond: #eef3f2;
+    --papier: #ffffff;
+    --texte: #1b2b34;
+    --texte-doux: #55676f;
+    --accent: #0e7c7b;
+    --cote-fond: #123c46;
+    --cote-texte: #e6f3f1;
+    --cote-doux: #9fc4c1;
+    --filet: #d5e2df;
+    --piste: #dbe9e6;
+}
+
+:root[data-theme="dark"] {
+    --fond: #0c1418;
+    --papier: #131e24;
+    --texte: #e3eeee;
+    --texte-doux: #9db3b6;
+    --accent: #4fd1c5;
+    --cote-fond: #0a2a32;
+    --cote-texte: #e6f3f1;
+    --cote-doux: #8db7b3;
+    --filet: #25363d;
+    --piste: #22343b;
+}
+
+/* ---------- Base ---------- */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 24px 16px 48px;
+    background: var(--fond);
+    color: var(--texte);
+    font-family: "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+}
+
+ul,
+ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+h1,
+h2,
+h3,
+p {
+    margin: 0;
+}
+
+/* ---------- Barre d'outils ---------- */
+.outils {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    max-width: 980px;
+    margin: 0 auto 12px;
+}
+
+.outils button {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px;
+    border: 1px solid var(--filet);
+    border-radius: 8px;
+    background: var(--papier);
+    color: var(--texte);
+    font: inherit;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.outils button:hover {
+    border-color: var(--accent);
+}
+
+/* ---------- Feuille CV ---------- */
+.cv {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    max-width: 980px;
+    margin: 0 auto;
+    background: var(--papier);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+}
+
+/* ---------- Colonne gauche ---------- */
+.cote {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    padding: 32px 24px;
+    background: var(--cote-fond);
+    color: var(--cote-texte);
+}
+
+.photo {
+    position: relative;
+    width: 180px;
+    height: 180px;
+    margin: 0 auto;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 4px solid var(--cote-doux);
+    background: var(--accent);
+}
+
+/* Initiales affichées si la photo est introuvable */
+.photo::before {
+    content: attr(data-initiales);
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    font-size: 56px;
+    font-weight: 800;
+    color: var(--cote-fond);
+}
+
+.photo img {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.cote h2 {
+    margin-bottom: 10px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--cote-doux);
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.contact li {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 8px;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.contact i,
+.puces i {
+    flex: none;
+    width: 18px;
+    margin-top: 4px;
+    color: var(--cote-doux);
+    text-align: center;
+}
+
+.langues li {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 6px;
+    font-size: 14px;
+}
+
+.langues span {
+    font-weight: 500;
+}
+
+.langues em {
+    color: var(--cote-doux);
+    font-style: normal;
+}
+
+.puces li {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 6px;
+    font-size: 14px;
+}
+
+/* ---------- Colonne droite ---------- */
+.principal {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    padding: 36px 40px;
+}
+
+.entete h1 {
+    font-size: 30px;
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -0.5px;
+}
+.entete{
+    align-items: center;
+    text-align: center;
+}
+
+.titre {
+    margin-top: 8px;
+    color: var(--accent);
+    font-weight: 700;
+}
+
+.principal h2 {
+    margin-bottom: 12px;
+    padding-bottom: 6px;
+    border-bottom: 2px solid var(--accent);
+    font-size: 18px;
+    font-weight: 800;
+}
+
+.principal p {
+    max-width: 70ch;
+}
+
+/* Parcours */
+.parcours li {
+    position: relative;
+    margin-bottom: 16px;
+    padding-left: 20px;
+    border-left: 2px solid var(--filet);
+}
+
+.parcours li::before {
+    content: "";
+    position: absolute;
+    top: 6px;
+    left: -6px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--accent);
+}
+
+.periode {
+    display: block;
+    color: var(--texte-doux);
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.parcours h3,
+.projet h3 {
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.parcours p {
+    color: var(--texte-doux);
+    font-size: 15px;
+}
+
+/* Compétences */
+.competences {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px 28px;
+}
+
+.ligne {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 4px;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.ligne span:last-child {
+    color: var(--texte-doux);
+    font-weight: 400;
+}
+
+.barre {
+    height: 8px;
+    border-radius: 4px;
+    background: var(--piste);
+    overflow: hidden;
+}
+
+.barre i {
+    display: block;
+    width: var(--niveau);
+    height: 100%;
+    border-radius: 4px;
+    background: var(--accent);
+    transform-origin: left;
+    animation: remplir 0.9s ease-out both;
+}
+
+@keyframes remplir {
+    from {
+        transform: scaleX(0);
+    }
+}
+
+.outils-liste {
+    margin-top: 14px;
+    font-size: 15px;
+}
+
+/* Projets */
+.projet {
+    margin-bottom: 14px;
+    padding: 14px 16px;
+    border: 1px solid var(--filet);
+    border-radius: 8px;
+}
+
+.projet p {
+    margin-top: 4px;
+    font-size: 15px;
+}
+
+.projet .tags {
+    color: var(--accent);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+/* ---------- Tablette et téléphone ---------- */
+@media (max-width: 760px) {
+    .cv {
+        grid-template-columns: 1fr;
+    }
+
+    .principal {
+        padding: 28px 22px;
+    }
+
+    .competences {
+        grid-template-columns: 1fr;
+    }
+
+    .entete h1 {
+        font-size: 24px;
+    }
+}
+
+/* ---------- Mouvement réduit ---------- */
+@media (prefers-reduced-motion: reduce) {
+    .barre i {
+        animation: none;
+    }
+}
+
+/* ---------- Impression (A4) ---------- */
+@media print {
+    @page {
+        size: A4;
+        margin: 0;
+    }
+
+    body {
+        padding: 0;
+        background: #fff;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    .outils {
+        display: none;
+    }
+
+    .cv {
+        max-width: none;
+        border-radius: 0;
+        box-shadow: none;
+        grid-template-columns: 260px 1fr;
+    }
+
+    .principal {
+        padding: 28px 30px;
+    }
+
+    .parcours li,
+    .projet {
+        break-inside: avoid;
+    }
+}
